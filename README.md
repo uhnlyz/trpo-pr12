@@ -1,27 +1,29 @@
-# Практическая работа № 12 — Vue 3 Options API
+# Практическая работа № 12 - Vue 3 Options API
 
-## Результат
-Менеджер учебных задач: 12 записей из dataset, поиск, фильтр, добавление, удаление и изменение статуса. Состояния loading/error/empty/success воспроизводятся кнопками по ui_states.json.
+## Что сделано
+Менеджер учебных задач на Vue. Есть 12 записей из dataset, поиск по названию, фильтр, добавление, удаление и смена статуса. Кнопки позволяют проверить состояния loading, error, empty и success из ui_states.json.
 
-## Запуск
-Node.js 20.19+ или 22.12+. Структура соответствует шаблону `npm create vite@latest -- --template vue` (файлы подготовлены вручную).
+## Как запустить
+Node.js 20.19+ или 22.12+. Проект собран по структуре шаблона Vite + Vue (файлы подготовлены вручную).
 ```bash
 npm install
 npm run dev
-npm run test
+```
+Открыть http://localhost:5173.
+
+## Файлы
+- App.vue - data, computed, methods и mounted.
+- FilterPanel.vue - поиск и фильтр.
+- ItemList.vue и ItemCard.vue - список и карточка.
+- logic.js - загрузка и фильтрация данных.
+- public/data/ - исходные JSON.
+
+App хранит состояние, дочерние компоненты получают props и передают события через emit. Список пересчитывается через computed. Изменения не сохраняются после перезагрузки.
+
+## Проверка
+```bash
+npm test
 npm run build
 npm run preview
 ```
-Адрес dev: http://localhost:5173.
-
-## Архитектура
-- public/data — исходные JSON (копии dataset).
-- App.vue — владелец состояния, data, computed (visibleItems и count), methods, mounted.
-- FilterPanel — получает props, отправляет filter/query; ItemList передаёт записи ItemCard.
-- ItemCard — отправляет remove/status; props не меняются.
-- logic.js — загрузка через fetch, нормализация и фильтрация.
-- styles.css — адаптивная сетка.
-Данные загружаются при mounted; выбор фильтра пересчитывает computed. Изменения хранятся в памяти до перезагрузки.
-
-## Проверка
-См. docs/checklist.md. Автоматический тест запускается npm test. Сборку и Console необходимо проверить после установки зависимостей.
+Сценарии перечислены в docs/checklist.md. Тесты, сборка и проверка в Chromium прошли на коммите 84e06dc. Результаты можно посмотреть в Actions.
